@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_broadcast_receiver"
+        android:title="Broadcast Receiver"
+        android:icon="@android:drawable/ic_dialog_email" />
+
+    <item
+        android:id="@+id/nav_image_scale"
+        android:title="Image Scale"
+        android:icon="@android:drawable/ic_menu_gallery" />
+
+    <item
+        android:id="@+id/nav_video"
+        android:title="Video"
+        android:icon="@android:drawable/ic_media_play" />
+
+    <item
+        android:id="@+id/nav_audio"
+        android:title="Audio"
+        android:icon="@android:drawable/ic_lock_silent_mode_off" />
+
+</menu>

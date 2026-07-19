@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Needed to load the image from the internet (Image Scale screen) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@android:mipmap/sym_def_app_icon"
+        android:label="CSE489 Assignment 2"
+        android:theme="@style/Theme.CSE489Assignment2"
+        android:usesCleartextTraffic="true">
+
+        <!-- Single-activity host for the Navigation Drawer + Fragments -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Second Activity in the Broadcast Receiver chain -->
+        <activity
+            android:name=".SecondActivity"
+            android:exported="false"
+            android:label="Broadcast - Step 2" />
+
+        <!-- Third Activity in the Broadcast Receiver chain -->
+        <activity
+            android:name=".ThirdActivity"
+            android:exported="false"
+            android:label="Broadcast - Step 3" />
+
+
+
+    </application>
+
+</manifest>

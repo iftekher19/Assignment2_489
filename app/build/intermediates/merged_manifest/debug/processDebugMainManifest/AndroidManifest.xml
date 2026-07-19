@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.cse489assignment2"
+    android:versionCode="1"
+    android:versionName="1.0" >
+
+    <uses-sdk
+        android:minSdkVersion="24"
+        android:targetSdkVersion="34" />
+
+    <!-- Needed to load the image from the internet (Image Scale screen) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <permission
+        android:name="com.example.cse489assignment2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.example.cse489assignment2.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+
+    <application
+        android:allowBackup="true"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:debuggable="true"
+        android:extractNativeLibs="false"
+        android:icon="@android:mipmap/sym_def_app_icon"
+        android:label="CSE489 Assignment 2"
+        android:testOnly="true"
+        android:theme="@style/Theme.CSE489Assignment2"
+        android:usesCleartextTraffic="true" >
+
+        <!-- Single-activity host for the Navigation Drawer + Fragments -->
+        <activity
+            android:name="com.example.cse489assignment2.MainActivity"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Second Activity in the Broadcast Receiver chain -->
+        <activity
+            android:name="com.example.cse489assignment2.SecondActivity"
+            android:exported="false"
+            android:label="Broadcast - Step 2" />
+
+        <!-- Third Activity in the Broadcast Receiver chain -->
+        <activity
+            android:name="com.example.cse489assignment2.ThirdActivity"
+            android:exported="false"
+            android:label="Broadcast - Step 3" />
+
+        <!--
+            NOTE FOR VIVA:
+            We do NOT declare CustomBroadcastReceiver or the battery receiver here
+            with an <intent-filter>. Since Android 8.0 (API 26), most IMPLICIT
+            broadcasts (like ACTION_BATTERY_CHANGED) can no longer be received via
+            manifest-declared ("static") receivers - they must be registered at
+            runtime ("dynamically") using registerReceiver()/unregisterReceiver().
+            Our custom broadcast is also registered dynamically for the same
+            lifecycle-safety reason (avoids leaks, only listens while the Activity
+            is alive).
+        -->
+
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="com.example.cse489assignment2.androidx-startup"
+            android:exported="false" >
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+                android:value="androidx.startup" />
+            <meta-data
+                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+                android:value="androidx.startup" />
+        </provider>
+
+        <receiver
+            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+            android:directBootAware="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.DUMP" >
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
